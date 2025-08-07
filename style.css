@@ -1,0 +1,218 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #f0f8ff,
+    #e6e6fa,
+    #ffe0f0
+  ); /* Nền gradient dễ thương */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: #333;
+  text-align: center;
+}
+
+.container {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 25px; /* Góc bo tròn mềm mại */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); /* Bóng đổ nổi bật */
+  max-width: 600px;
+  width: 90%;
+  transform: rotate(-2deg); /* Hơi nghiêng cho vui */
+  transition: transform 0.3s ease-in-out;
+}
+
+.container:hover {
+  transform: rotate(0deg) scale(1.02); /* Thêm hiệu ứng khi rê chuột */
+}
+
+h1 {
+  color: #ff69b4; /* Hồng kẹo bông */
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.input-section {
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #8a2be2; /* Tím thủy chung */
+}
+
+input[type="number"] {
+  padding: 12px 18px;
+  border: 3px solid #add8e6; /* Xanh nhạt */
+  border-radius: 15px;
+  font-size: 1.4em;
+  width: calc(100% - 40px);
+  max-width: 250px;
+  text-align: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #ff69b4; /* Hồng khi focus */
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+}
+
+button {
+  background-color: #ff69b4; /* Hồng kẹo bông */
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.3em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+
+button:hover {
+  background-color: #ff4d99; /* Hồng đậm hơn khi hover */
+  transform: translateY(-3px); /* Hiệu ứng nhấn nút */
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.message {
+  margin-top: 25px;
+  padding: 15px 20px;
+  border-radius: 15px;
+  font-size: 1.3em;
+  font-weight: bold;
+  border: 2px dashed #add8e6; /* Viền nét đứt */
+  color: #4a4a4a;
+  min-height: 50px; /* Để tránh layout nhảy khi message xuất hiện */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.result {
+  background-color: #e0ffff; /* Xanh ngọc bích nhạt */
+  border-color: #00ced1; /* Xanh lam đậm */
+  color: #006400; /* Xanh đậm cho kết quả */
+  font-size: 1.6em;
+  padding: 20px 25px;
+  transform: scale(0.9); /* Bắt đầu nhỏ */
+  animation: popIn 0.5s ease-out forwards; /* Hiệu ứng bật ra */
+}
+
+.result strong {
+  color: #ff6347; /* Đỏ cà chua cho năm nổi bật */
+  font-size: 1.2em; /* Năm to hơn nữa */
+  animation: bounce 0.8s infinite alternate; /* Hiệu ứng nhún nhảy cho năm */
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  background-color: #ffebe6; /* Hồng nhạt cho lỗi */
+  border-color: #ff4500; /* Cam đỏ cho viền lỗi */
+  color: #dc143c; /* Đỏ thẫm cho chữ lỗi */
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.message:not(.hidden):not(.result) {
+  animation: pulse 1.5s infinite alternate; /* Hiệu ứng nhấp nháy cho loading */
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  h1 {
+    font-size: 1.8em;
+  }
+
+  p {
+    font-size: 1em;
+  }
+
+  label {
+    font-size: 1em;
+  }
+
+  input[type="number"] {
+    font-size: 1.2em;
+    padding: 10px 15px;
+  }
+
+  button {
+    font-size: 1.1em;
+    padding: 12px 25px;
+  }
+
+  .message {
+    font-size: 1.1em;
+  }
+
+  .result {
+    font-size: 1.4em;
+  }
+}

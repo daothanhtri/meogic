@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Máy Dự Đoán Năm Kế Tiếp Vui Nhộn!</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Máy Dự Đoán Năm Kế Tiếp Siêu Chính Xác! 😜</h1>
+      <p>
+        Bạn đang ở năm nào vậy? Cho tôi biết đi, tôi sẽ nói cho bạn biết điều gì
+        sẽ đến!
+      </p>
+
+      <div class="input-section">
+        <label for="currentYearInput">Năm hiện tại của bạn là:</label>
+        <input
+          type="number"
+          id="currentYearInput"
+          placeholder="Ví dụ: 2023"
+          min="1"
+        />
+        <button id="predictBtn">Dự Đoán!</button>
+      </div>
+
+      <div id="loadingMessage" class="message hidden">
+        <!-- Loading messages will appear here -->
+      </div>
+
+      <div id="nextYearResult" class="message result hidden">
+        <!-- The final result will appear here -->
+      </div>
+
+      <div id="errorMessage" class="message error hidden">
+        <!-- Error messages will appear here -->
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
